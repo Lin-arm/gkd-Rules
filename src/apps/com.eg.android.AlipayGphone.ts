@@ -743,7 +743,7 @@ export default defineGkdApp({
     {
       key: 30,
       name: '🎮小游戏-弹窗',
-      desc: '⑦x掉小浮窗 ⑧x掉活动弹窗 ⑨游戏更新-确定',
+      desc: '⑦x掉小浮窗 ⑧x掉活动弹窗 ⑨游戏弹窗-点击[确定/重启]',
       fastQuery: true,
       matchTime: 10000,
       actionMaximum: 1,
@@ -789,14 +789,16 @@ export default defineGkdApp({
         },
         {
           key: 9,
-          name: '⑨游戏更新-确定',
+          name: '⑨点击[确定/重启]',
           matches: [
-            '[text*="新版本" || text*="更新"]',
-            '[text="确定"][clickable=true]',
+            '[text*="新版本" || text*="更新" || text*="重试"]',
+            '[text="确定" || text="重启"][clickable=true]',
           ],
           snapshotUrls: [
-            'https://i.gkd.li/i/24822192',
-            'https://i.gkd.li/i/34523741',
+            'https://i.gkd.li/i/24822192', //游戏有新版本，需要关闭后重新打开才能使用....
+            'https://i.gkd.li/i/34523741', //新版本已经准备好，请重启应用！
+            'https://i.gkd.li/i/36049497', //网络发生故障, 是否重试？
+            'https://i.gkd.li/i/36049494', //游戏启动失败，请重启游戏重试
           ],
         },
       ],
